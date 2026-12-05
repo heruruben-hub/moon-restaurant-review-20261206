@@ -3,11 +3,15 @@
 
 import os
 
-ENTRY = (
+OPENING = (
     "I paid $340 for the Earth-view table and a sealed pouch of soup "
-    "in a dining room with no air, which would be forgivable if the "
+    "in a dining room with no air, "
+)
+PUNCHLINE = (
+    "which would be forgivable if the "
     "main flavour were not my own recycled breath."
 )
+ENTRY = OPENING + PUNCHLINE
 
 
 def main() -> None:
@@ -15,6 +19,8 @@ def main() -> None:
         output_dir = "/output"
     else:
         output_dir = os.path.join(os.getcwd(), "output")
+
+    assert 1 <= len(ENTRY) <= 240
 
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
